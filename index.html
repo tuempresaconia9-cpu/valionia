@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValionIA - Marketing Gastronômico com Tecnologia e Automação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #00d4ff, #8b5cf6, #ec4899, #10b981, #f59e0b, #f97316);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            color: #b0b0b0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #00d4ff, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .service-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.featured {
+            border-color: #00d4ff;
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            color: #b0b0b0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .plan-objective {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #10b981;
+        }
+
+        .plan-objective strong {
+            color: #10b981;
+        }
+
+        /* Why Choose Us - with ORIGINAL ICONS */
+        .why-choose-us {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-radius: 20px;
+            padding: 60px;
+            margin-top: 50px;
+        }
+
+        .why-choose-us h2 {
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .benefit-icon img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .benefit-item h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .benefit-item p {
+            color: #b0b0b0;
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .result-metric {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-top: 50px;
+        }
+
+        .testimonials h2 {
+            margin-bottom: 50px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-restaurant {
+            color: #00d4ff;
+            font-size: 0.9em;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .whatsapp-button {
+            background: linear-gradient(45deg, #25d366, #128c7e);
+        }
+
+        .email-button {
+            background: linear-gradient(45deg, #f97316, #ea580c);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-info a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .why-choose-us {
+                padding: 40px 20px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo gradient-text">ValionIA</div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#planos">Planos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="gradient-text">Transforme Seu Restaurante com Tecnologia</h1>
+            <p>Marketing gastronômico de alto nível com automação inteligente. Atraia mais clientes, aumente suas vendas e destaque-se no mercado.</p>
+        </div>
+    </section>
+
+    <section id="sobre" class="container">
+        <h2 class="gradient-text">Sobre a ValionIA</h2>
+        <div class="about-content">
+            <p>Somos especialistas em transformar restaurantes através de marketing gastronômico combinado com tecnologia de ponta. Nossa missão é automatizar processos, aumentar a visibilidade do seu negócio e impulsionar suas vendas com estratégias personalizadas e resultados comprovados.</p>
+        </div>
+    </section>
+
+    <section id="servicos" class="container">
+        <h2 class="gradient-text">Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3 class="gradient-text">Criação de Sites Profissionais</h3>
+                <p>Desenvolvemos páginas web modernas e otimizadas para conversão, com design exclusivo para restaurantes.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="gradient-text">Fotos e Vídeos Profissionais</h3>
+                <p>Conteúdo visual de alta qualidade para destacar seus pratos e ambiente nas redes sociais.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="gradient-text">Software Empresarial</h3>
+                <p>Implementação de sistemas completos de gestão para otimizar suas operações.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="gradient-text">Automação de Processos</h3>
+                <p>Automatize tarefas repetitivas e melhore a eficiência do seu restaurante.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="gradient-text">Gestão de Redes Sociais</h3>
+                <p>Estratégias completas para aumentar seu alcance e engajamento online.</p>
+            </div>
+            <div class="service-card">
+                <h3 class="gradient-text">Estratégias de Crescimento</h3>
+                <p>Planos personalizados para atrair mais clientes e aumentar suas vendas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="planos" class="container">
+        <h2 class="gradient-text">Planos e Preços</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>🟢 Plano Básico</h3>
+                <div class="price gradient-text">R$ 1.499</div>
+                <p style="color: #b0b0b0; margin-bottom: 20px;">Ideal para restaurantes que querem parecer profissionais e começar a atrair mais clientes.</p>
+                <ul class="pricing-features">
+                    <li>Criação de página web profissional (one page)</li>
+                    <li>Design alinhado à identidade do restaurante</li>
+                    <li>Otimização para celulares</li>
+                    <li>Integração com WhatsApp e redes sociais</li>
+                    <li>Sessão básica de fotografia gastronômica</li>
+                    <li>Configuração inicial do Google Maps / Google Business</li>
+                    <li>Consultoria básica de presença digital</li>
+                </ul>
+                <div class="plan-objective">
+                    <strong>Objetivo:</strong> ter presença online sólida e profissional
+                </div>
+                <a href="#contato" class="cta-button">Contratar</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>🔵 Plano Avançado</h3>
+                <div class="price gradient-text">R$ 2.999</div>
+                <p style="color: #b0b0b0; margin-bottom: 20px;">Pensado para restaurantes que querem vender mais e automatizar processos.</p>
+                <ul class="pricing-features">
+                    <li>Tudo do Plano Básico</li>
+                    <li>Página web avançada (múltiplas seções)</li>
+                    <li>Fotos e vídeos profissionais para redes e web</li>
+                    <li>Gestão estratégica de redes sociais</li>
+                    <li>Implementação de software e automação de processos</li>
+                    <li>Otimização do funil digital para atrair e converter clientes</li>
+                    <li>Estratégia de marketing focada em aumentar vendas</li>
+                    <li>Análise e melhoria da experiência do cliente</li>
+                </ul>
+                <div class="plan-objective">
+                    <strong>Objetivo:</strong> mais visibilidade, mais clientes e mais vendas
+                </div>
+                <a href="#contato" class="cta-button">Contratar</a>
+            </div>
+            <div class="pricing-card">
+                <h3>🔴 Plano Personalizado</h3>
+                <div class="price gradient-text">Sob Consulta</div>
+                <p style="color: #b0b0b0; margin-bottom: 20px;">Desenhado segundo o que cada restaurante realmente necessita.</p>
+                <ul class="pricing-features">
+                    <li>Automatizações avançadas</li>
+                    <li>Sistemas de pedidos e reservas</li>
+                    <li>Gestão completa de redes sociais</li>
+                    <li>Branding e posicionamento</li>
+                    <li>Produção audiovisual premium</li>
+                    <li>Campanhas de captação de clientes</li>
+                    <li>Soluções tecnológicas sob medida</li>
+                </ul>
+                <div class="plan-objective">
+                    <strong>Objetivo:</strong> crescimento real e escalável
+                </div>
+                <a href="#contato" class="cta-button">Falar com Consultor</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="why-choose-us">
+            <h2 class="gradient-text">Por Que 300+ Restaurantes Já Escolheram a ValionIA?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <!-- Clientes/Nuevos clientes -->
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="8.5" cy="7" r="4"></circle>
+                            <line x1="18" y1="8" x2="23" y2="13"></line>
+                            <line x1="23" y1="8" x2="18" y2="13"></line>
+                        </svg>
+                    </div>
+                    <h3>Resultados em 30 Dias</h3>
+                    <p>Aumento médio de <span class="result-metric">270%</span> na captação de clientes. Implementação rápida e eficiente.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <!-- Marketing digital -->
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Estratégias Comprovadas</h3>
+                    <p>Campanhas que convertem. Aumentamos o ticket médio em até <span class="result-metric">35%</span> com técnicas testadas.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <!-- Automatización -->
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <path d="M17 2v4"></path>
+                            <path d="M7 2v4"></path>
+                            <path d="M2 12h20"></path>
+                            <path d="M6 16v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"></path>
+                        </svg>
+                    </div>
+                    <h3>Automação Inteligente</h3>
+                    <p>Economize até <span class="result-metric">15 horas</span> por semana. Processos que funcionam sozinhos enquanto você foca na cozinha.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <!-- Reservas/Pedidos -->
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Reservas & Pedidos Otimizados</h3>
+                    <p>Sistema próprio que aumenta a conversão em <span class="result-metric">40%</span>. Mais mesas ocupadas, mais vendas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section class="container testimonials">
+        <h2 class="gradient-text">O Que Nossos Clientes Dizem</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"A ValionIA transformou completamente nossa presença online. Em 30 dias, aumentamos nossas reservas em 250%!"</p>
+                <div class="testimonial-author">Carlos Rodriguez</div>
+                <div class="testimonial-restaurant">Restaurante El Gourmet - São Paulo</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"A automação de processos economizou 20 horas por semana. Agora posso focar na comida e no atendimento!"</p>
+                <div class="testimonial-author">Fernanda Costa</div>
+                <div class="testimonial-restaurant">Bistrô Sabores - Rio de Janeiro</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"O sistema de reservas e o marketing digital aumentaram nosso faturamento em 40% nos primeiros 2 meses!"</p>
+                <div class="testimonial-author">João Oliveira</div>
+                <div class="testimonial-restaurant">Pizzaria Don Giovanni - Belo Horizonte</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="gradient-text">Pronto para Transformar Seu Restaurante?</h2>
+            <p>Não perca mais tempo. Comece hoje mesmo a crescer no mercado gastronômico.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5595974000719" class="cta-button whatsapp-button">WhatsApp</a>
+                <a href="mailto:tuempresaconia9@gmail.com" class="cta-button email-button">Correo</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="contact-info">
+                <p>📧 E-mail: <a href="mailto:tuempresaconia9@gmail.com">tuempresaconia9@gmail.com</a></p>
+                <p>📲 WhatsApp: <a href="https://wa.me/5595974000719">+55 95 97400-0719</a></p>
+            </div>
+            <p>&copy; 2024 ValionIA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
